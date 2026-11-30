@@ -1,0 +1,10 @@
+{
+  "name": "marvins-mu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marvin's MU · prototipo de crédito con decisión justa (Marvin Mind 5.0). Empresa ficticia, datos sintéticos.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  }
+}
