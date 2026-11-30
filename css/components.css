@@ -1,0 +1,49 @@
+/* ---------- botones, chips, formularios ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 10px; border: 1.5px solid transparent; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s; }
+.btn--gold { background: linear-gradient(180deg, var(--gold-l), var(--gold)); color: var(--on-gold); }
+.btn--gold:hover { background: var(--gold-l); }
+.btn--gold[disabled], .btn[disabled] { opacity: .55; cursor: not-allowed; }
+.btn--line { border-color: var(--line-2); background: var(--surface); color: var(--ink); }
+.btn--line:hover { border-color: var(--brown); }
+.btn--ghost { background: none; color: var(--ink); }
+.btn--ghost:hover { background: var(--tint); }
+.btn--lg { min-height: 52px; padding: 12px 26px; font-size: 17px; }
+.btn--sm { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+.link { color: var(--gold-t); font-weight: 600; text-underline-offset: 3px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 99px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.chip svg { width: 17px; height: 17px; flex: none; }
+.chip--ok { background: var(--ok-bg); color: var(--ok); }
+.chip--cond { background: var(--warn-bg); color: var(--warn); }
+.chip--no { background: var(--crit-bg); color: var(--crit); }
+.chip--info { background: var(--info-bg); color: var(--info); }
+.chip--plain { background: var(--tint); color: var(--ink-2); border: 1px solid var(--line); }
+.chip--sm { font-size: 12.5px; padding: 3px 10px 3px 7px; }
+.chip--sm svg { width: 15px; height: 15px; }
+
+.lab { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.lab small { font-weight: 400; color: var(--ink-3); font-size: 12.5px; }
+.inp { min-height: 44px; border: 1.5px solid var(--line-2); border-radius: 10px; padding: 8px 12px; background: #fff; width: 100%; }
+.inp:focus-visible { outline-offset: 0; border-color: var(--gold-t); }
+textarea.inp { min-height: 76px; resize: vertical; }
+.field { display: grid; gap: 4px; padding: 11px 0; border-top: 1px solid var(--line); }
+.field__top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; align-items: baseline; }
+.field__top label { font-weight: 500; }
+.field__top output { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.field input[type=range], .range { width: 100%; accent-color: var(--brown); margin: 0; height: 26px; }
+.opts { display: grid; gap: 8px; margin-top: 8px; }
+.opt { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1.5px solid var(--line-2); border-radius: 10px; cursor: pointer; font-size: 14.5px; }
+.opt:has(input:checked) { border-color: var(--brown); background: var(--tint); box-shadow: inset 3px 0 0 var(--gold); }
+.opt input { accent-color: var(--brown); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; align-items: center; }
+.presets > span { font-size: 13.5px; color: var(--ink-3); margin-right: 4px; }
+.seg { display: inline-flex; border: 1.5px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #fff; }
+.seg button { border: 0; background: none; padding: 8px 14px; font-weight: 600; font-size: 14px; min-height: 40px; }
+.seg button + button { border-left: 1px solid var(--line-2); }
+.seg button[aria-pressed="true"] { background: var(--brown); color: var(--ivory); }
+
+
+.pulse { animation: pulse .9s ease-out 1; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 90, .6); } 100% { box-shadow: 0 0 0 16px rgba(212, 175, 90, 0); } }
+@keyframes stamp { 0% { transform: scale(1.7) rotate(-18deg); opacity: 0; } 60% { transform: scale(.94) rotate(-7deg); opacity: 1; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
+.seal.anim { animation: stamp .55s cubic-bezier(.2, .8, .3, 1) 1 both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

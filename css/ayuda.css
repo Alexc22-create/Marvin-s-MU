@@ -1,0 +1,18 @@
+/* ---------- clientes ---------- */
+.stars { display: flex; gap: 6px; margin-top: 6px; }
+.stars label { position: relative; }
+.stars input { position: absolute; opacity: 0; inset: 0; }
+.stars span { display: grid; place-items: center; width: 46px; height: 46px; border: 1.5px solid var(--line-2); border-radius: 10px; font: 700 1.1rem/1 var(--f-display); cursor: pointer; background: #fff; }
+.stars input:checked + span { background: var(--brown); color: var(--gold-l); border-color: var(--brown); }
+.stars input:focus-visible + span { outline: 3px solid var(--gold-t); outline-offset: 2px; }
+.q { padding: 14px 0; border-top: 1px solid var(--line); }
+.q p { font-weight: 600; font-size: 14.5px; }
+.cases { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
+.case__top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.case code { font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mask { display: inline-block; letter-spacing: .15em; color: var(--ink-3); background: repeating-linear-gradient(135deg, var(--surface-2), var(--surface-2) 4px, var(--line) 4px, var(--line) 8px); padding: 1px 8px; border-radius: 4px; font-size: 12.5px; }
+.steps { list-style: none; counter-reset: s; display: grid; gap: 0; margin-top: 14px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.steps li::before { content: counter(s); font: 800 1.3rem/1 var(--f-display); color: var(--gold-t); }
+.steps small { display: block; color: var(--ink-3); font-size: 12.5px; }
