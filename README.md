@@ -71,7 +71,7 @@ Los scripts son clásicos (no módulos ES) y cuelgan de un único espacio de nom
 
 - **Dinero en centavos enteros** en la tabla de amortización; el último pago absorbe el redondeo y el saldo cierra exactamente en cero.
 - **CAT ilustrativo:** TIR mensual anualizada a 12 periodos, sin IVA ni comisiones. Es informativo, no cumple una metodología regulatoria.
-- **Seguridad:** todo dato escrito por la persona se escapa antes de entrar al contrato (`esc`); las claves de la CLABE sólo se muestran enmascaradas fuera del contrato.
+- **Seguridad:** todo dato escrito por la persona se escapa antes de entrar al contrato (`esc`); la CLABE aparece enmascarada (sólo la terminación) en el comprobante y en «Qué sigue».
 - **Privacidad:** el estado vive en memoria; no hay `localStorage`, cookies ni peticiones de red (salvo las fuentes de Google Fonts).
 - **Accesibilidad:** etiquetas visibles, errores enlazados con `aria-describedby`, foco al título al cambiar de paso, firma alternativa sin dibujar, respeto de `prefers-reduced-motion`.
 
