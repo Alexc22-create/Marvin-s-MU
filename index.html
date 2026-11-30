@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/etica.css">
 <link rel="stylesheet" href="css/ayuda.css">
+<link rel="stylesheet" href="css/credito.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -109,6 +110,18 @@
   </div>
 </section>
 
+<!-- ===================== TU CRÉDITO (datos, contrato y firma) ===================== -->
+<section class="view" id="v-credito" aria-label="Datos y contrato del crédito" hidden>
+  <div class="wrap">
+    <div class="pagehead no-print">
+      <h1 id="creditTitle" tabindex="-1"></h1>
+      <p id="creditLead"></p>
+    </div>
+    <ol class="stepper no-print" id="stepper" aria-label="Pasos para formalizar tu crédito"></ol>
+  </div>
+  <div class="wrap page" id="creditBox"></div>
+</section>
+
 <!-- ===================== CÓMO DECIDIMOS ===================== -->
 <section class="view" id="v-etica" aria-label="Cómo decidimos" hidden>
   <div class="wrap">
@@ -148,6 +161,7 @@
 <script src="js/core/ui.js"></script>
 <script src="js/core/config.js"></script>
 <script src="js/core/finance.js"></script>
+<script src="js/core/validators.js"></script>
 <script src="js/core/decision.js"></script>
 <script src="js/core/state.js"></script>
 <script src="js/core/router.js"></script>
@@ -156,6 +170,8 @@
 <script src="js/views/solicitud.js"></script>
 <script src="js/views/etica.js"></script>
 <script src="js/views/ayuda.js"></script>
+<script src="js/views/credito.js"></script>
+<script src="js/views/credito-datos.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

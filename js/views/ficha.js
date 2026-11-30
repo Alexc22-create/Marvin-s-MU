@@ -26,6 +26,13 @@
     return '<p class="chip chip--ok">' + ICON.ok + 'Solicitud de revisión ' + id + ' enviada</p> <a class="link" href="#clientes">Ver su estado</a>';
   }
 
+  /** Bloque de continuación: sólo aparece si hay oferta (aprobado o aprobado con condiciones). */
+  function continueBlock(r) {
+    if (!r.offer) return '';
+    return '<div class="ficha__cta"><button type="button" class="btn btn--gold" id="btnContinue">' + (r.st === 'ok' ? 'Continuar con mi crédito' : 'Aceptar la oferta y continuar') + '</button>' +
+      '<small class="hint">Sigue: tus datos y el contrato. No cambia la decisión.</small></div>';
+  }
+
   /** opts: { ingreso, caseId } */
   function render(r, opts) {
     const needHuman = r.st === 'no' && r.rec && !r.rec.reached;
@@ -61,7 +68,7 @@
       '<div class="ficha__body">' +
       '<div class="ficha__who">' + chip(r.st) + '<span class="muted" style="font-size:13px">' + new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span></div>' +
       '<div><div class="ficha__big">' + (r.p * 100).toFixed(1) + ' %<small>de probabilidad de pago puntual</small></div></div>' +
-      offer +
+      offer + continueBlock(r) +
       '<div><h4>Qué pesó en la decisión</h4><ul class="reasons">' + reasonsHTML + '</ul></div>' + rec +
       '<div class="ficha__perf"></div><div><h4>Verificaciones de la ficha</h4><ul class="checks">' + checks + '</ul></div>' +
       appeal + '</div>' +
