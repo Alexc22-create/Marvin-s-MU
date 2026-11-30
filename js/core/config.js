@@ -5,10 +5,10 @@
   const { mxn } = MU.utils;
 
   /* Vistas de la página. El orden define la navegación. */
-  const VIEWS = ['panel', 'solicitud', 'etica', 'clientes'];
-  const TITLES = { panel: 'Inicio', solicitud: 'Solicitar', etica: 'Cómo decidimos', clientes: 'Ayuda' };
+  const VIEWS = ['panel', 'solicitud', 'credito', 'etica', 'clientes'];
+  const TITLES = { panel: 'Inicio', solicitud: 'Solicitar', credito: 'Tu crédito', etica: 'Cómo decidimos', clientes: 'Ayuda' };
   /* Vistas que no están en el menú se resaltan bajo otra sección */
-  const NAV_OF = {};
+  const NAV_OF = { credito: 'solicitud' };
 
   /* Perfiles de canal de cobro. Sólo se usan para la prueba de equidad (gemelo contrafactual). */
   const CHAN = {
@@ -44,5 +44,10 @@
     vol: 'Tu ingreso varía bastante de un mes a otro'
   };
 
-  MU.config = { VIEWS, TITLES, NAV_OF, CHAN, BASE, PROOF, FIELDS, UP, DN };
+  /* Catálogos del formulario de datos del crédito */
+  const ESTADOS = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'México', 'Michoacán', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas'];
+  const FUENTES = { nomina: 'Sueldo o nómina', honorarios: 'Honorarios o plataformas', negocio: 'Negocio propio', otra: 'Otra fuente' };
+  const DESTINOS = { personal: 'Gastos personales', equipo: 'Equipo o herramientas de trabajo', educacion: 'Educación', salud: 'Salud', vivienda: 'Mejoras a la vivienda', deudas: 'Pagar otras deudas', otro: 'Otro' };
+
+  MU.config = { ESTADOS: ESTADOS, FUENTES: FUENTES, DESTINOS: DESTINOS, VIEWS, TITLES, NAV_OF, CHAN, BASE, PROOF, FIELDS, UP, DN };
 })(typeof window !== 'undefined' ? window : globalThis);

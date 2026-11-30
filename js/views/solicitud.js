@@ -47,6 +47,7 @@
       const bind = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
       bind('#btnAppeal', function () { $('#appealForm').hidden = false; this.hidden = true; $('#appealTxt').focus(); });
       bind('#btnAppealSend', sendAppeal);
+      bind('#btnContinue', () => MU.credit.begin());
     }
     if (!animate || reduced()) { finish(); return; }
     btn.disabled = true;
@@ -70,6 +71,7 @@
     S.stale = true;
     $('#decStatus').textContent = 'Cambiaste tus datos. Pide una nueva decisión.';
     const f = $('#ficha'); if (f) f.style.opacity = '.55';
+    const c = $('#btnContinue'); if (c) c.disabled = true;
   }
 
   MU.router.register('solicitud', {
