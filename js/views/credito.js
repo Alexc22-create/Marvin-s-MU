@@ -85,10 +85,16 @@
   }
 
   /** Avanza al paso siguiente si ya existe */
-  function next() { if (steps[C.step + 1]) setStep(C.step + 1); else toast('Datos guardados.'); }
+  function next() { if (steps[C.step + 1]) setStep(C.step + 1); }
   function back() { if (C.step > 1) setStep(C.step - 1); }
 
-  MU.credit = { begin: begin, setStep: setStep, next: next, back: back, registerStep: registerStep, render: render };
+  /** Borra el trámite (incluidos los datos personales) y regresa a Solicitar */
+  function reset() {
+    Object.assign(C, { step: 1, offer: null, decision: null, sched: null, cat: null, firstPay: null, data: {}, accepted: {}, signed: null });
+    MU.router.go('solicitud');
+  }
+
+  MU.credit = { reset: reset, begin: begin, setStep: setStep, next: next, back: back, registerStep: registerStep, render: render };
   MU.router.register('credito', {
     guard: guard,
     fallback: 'solicitud',
